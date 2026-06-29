@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0;
+            padding: 0;
+           background-color: cyan;
+        }
+        header{
+            width: min(1100px, calc(100% - 32px));
+            margin: 16px auto;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #06283d, #136f63);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .18);
+            font-size: 17px;
+            list-style-type: none;
+        }
+        .nav-menu{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .list{
+            display: block;
+            position: relative;
+        }
+        .list a,
+        .dropdown-title{
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 700;
+            transition: background-color .25s ease, color .25s ease;
+        }
+        .dropdown{
+            cursor: pointer;
+        }
+        .dropdown-content{
+            min-width: 145px;
+            display: none;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 10;
+        }
+        .dropdown-content a{
+            display: block;
+            padding: 8px 10px;
+            border-radius: 6px;
+            color: #06283d;
+        }
+        .list a:hover,
+        .dropdown:hover .dropdown-title,
+        .dropdown:active .dropdown-title,
+        .dropdown:focus-within .dropdown-title{
+            background-color: #f6c85f;
+            color: #06283d;
+        }
+        .dropdown-content a:hover{
+            background-color: #f1f5f9;
+            color: #136f63;
+        }
+        .dropdown:hover .dropdown-content,
+        .dropdown:active .dropdown-content,
+        .dropdown:focus-within .dropdown-content{
+            display: block;
+        }
+        .heading{
+            text-align: center;
+        }
+        a{
+            text-decoration: none;
+        }
+        a:hover{
+            text-decoration: none;
+        }
+        img{
+            margin-bottom: 15px;
+        }   
+        .hero-img{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .logo{
+            padding: 0px;
+            margin-bottom: -20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+        table{
+            margin: left;
+            border: 1px solid black;
+            border-collapse: collapse;
+            position: relative;
+            overflow-x: auto;
+            width: 500px;
+            text-align: center;
+            margin-bottom: -470px;
+        }
+        .Secondtable{
+            margin-left: 650px;
+        }
+        td,th{
+            border: 1px solid black;
+            padding: 20px;
+        }
+        tr:hover{
+            background: grey;
+            color: yellow;
+        }
+        tr:nth-child(even){
+            background: grey;
+        }
+        @media (max-width: 760px){
+            header{
+                width: 100%;
+                margin: 10px 0;
+                border-radius: 0;
+            }
+            .nav-menu{
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .dropdown-content{
+                position: static;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html"><h1><img src="logo.jpg" alt="logo" class="logo"><a href="index.html">Philo_tech Ltd</h1></a>
+    <header>
+    <ul class="nav-menu">
+        <li class="list"><a href="index.html">Home</a></li>
+        <li class="list"><a href="secondpage.html">about us</a></li>
+        <li class="list"><a href="thirdpage.html">Contact</a></li>
+        <li class="list"><a href="fourthpage.html">Services</a></li>
+        <li class="list dropdown" tabindex="0">
+            <span class="dropdown-title">More</span>
+            <div class="dropdown-content">
+                <a href="crypto.html">Crypto</a>
+                <a href="FCMB.html">FCMB</a>
+            </div>
+        </li>
+    </ul>
+    </header>
+    <img src="background.jpg" alt="logo" class="hero-img">
+    <table border="1" cellpadding="0" cellspacing="0">
+        <tr>
+            <td colspan="6"><b>Time Table</b></td>
+        </tr>
+        <tr>
+            <td rowspan="6">Hours</td>
+            <td><b>Mons</b></td>
+            <td><b>tues</b></td>
+            <td><b>Wed</b></td>
+            <td><b>Thrus</b></td>
+            <td><b>Fri</b></td>
+        </tr>
+        <tr>
+            <td>Science</td>
+            <td>Maths</td>
+            <td>Science</td>
+            <td>Maths</td>
+            <td>Arts</td>
+        </tr>
+        <tr>
+            <td>Science</td>
+            <td>Maths</td>
+            <td>Science</td>
+            <td>Maths</td>
+            <td>Arts</td>
+        </tr>
+        <tr>
+            <td colspan="5"><b>Lunch</b></td>
+        </tr>
+        <tr>
+            <td>Science</td>
+            <td>Maths</td>
+            <td>Science</td>
+            <td>Maths</td>
+            <td rowspan="2">Project</td>
+        </tr>
+        <tr>
+            <td>Science</td>
+            <td>Maths</td>
+            <td>Science</td>
+            <td>Maths</td>
+        </tr>
+    </table>
+<br>
+<br>
+<br>
+    <table border="1" cellpadding="0" cellspacing="0" class="Secondtable">
+        <tr>
+            <td rowspan="2">Days</td>
+            <td rowspan="2"><b>Venue</b></td>
+            <td><b>Morning Session</b></td>
+            <td><b>Afternoon Session</b></td>
+            <td><b>Evening Session</b></td>
+        </tr>
+        <tr>
+            <td><b>9am-12pm</b></td>
+            <td><b>12pm-3:00pm</b></td>
+            <td><b>3pm-5:30pm</b></td>
+        </tr>
+        <tr>
+            <td rowspan="2">Monday</td>
+            <td>Room1</td>
+            <td>html and git</td>
+            <td>javascript</td>
+            <td>BASIC COMPUTER A</td>
+        </tr>
+        <tr>
+            <td>Room2</td>
+            <td>SQL and Video editing</td>
+            <td>Graphic Design</td>
+            <td>X</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Tuesday</td>
+            <td>Room1</td>
+            <td>BASIC COMPUTER B</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+        <tr>
+            <td>Room2</td>
+            <td>SQL</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Wednesday</td>
+            <td>Room1</td>
+            <td>html and git</td>
+            <td>javascript</td>
+            <td>Basic Computer A</td>
+        </tr>
+        <tr>
+            <td>Room2</td>
+            <td>Video editind</td>
+            <td>Graphic Design</td>
+            <td>X</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Thursday</td>
+            <td>Room1</td>
+            <td>BASIC COMPUTER B</td>
+            <td>A.I powered content Generation</td>
+            <td>X</td>
+        </tr>
+        <tr>
+            <td> Room2</td>
+            <td> SQL Video editing</td>
+            <td> Graphic Design</td>
+            <td> X</td>
+        </tr>
+        <tr>
+            <td rowspan="2">Friday</td>
+            <td>Room1</td>
+            <td>html and git</td>
+            <td>javascript</td>
+            <td>BASIC COMPUTER A</td>
+        </tr>
+        <tr>
+            <td>Room2</td>
+            <td>BASIC COMPUTER B</td>
+            <td>X</td>
+            <td> X</td>
+        </tr>
+        <tr>
+            <td>Saturday</td>
+            <td></td>
+            <td>X</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+    </table>
+</body>
+</html>

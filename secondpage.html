@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About us</title>
+    <style> 
+       * {
+            box-sizing: border-box;
+        }
+       body{
+            margin: 0px;
+            padding: 0px;
+           background-color: cyan;
+        }
+        header{
+            width: min(1100px, calc(100% - 32px));
+            margin: 16px auto;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #06283d, #136f63);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .18);
+            font-size: 17px;
+            list-style-type: none;
+        }
+        .nav-menu{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .list{
+            display: block;
+           position: relative;
+        }
+        .list a,
+        .dropdown-title{
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 700;
+            transition: background-color .25s ease, color .25s ease;
+        }
+        a{
+            text-decoration: none;
+        }
+        a:hover{
+            text-decoration: none;
+        }
+        img{
+            margin-bottom: 15px;
+        }
+        .logo{
+            padding: 0px;
+            margin-bottom: -20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+        .heading{
+            text-align: center;
+        }
+        .dropdown{
+            cursor: pointer;
+        }
+        .dropdown-content{
+            min-width: 145px;
+            display: none;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 10;
+        }
+        .dropdown-content a{
+            display: block;
+            padding: 8px 10px;
+            border-radius: 6px;
+            color: #06283d;
+        }
+        .list a:hover,
+        .dropdown:hover .dropdown-title,
+        .dropdown:active .dropdown-title,
+        .dropdown:focus-within .dropdown-title{
+            background-color: #f6c85f;
+            color: #06283d;
+        }
+        .dropdown-content a:hover{
+            background-color: #f1f5f9;
+            color: #136f63;
+        }
+        .dropdown:hover .dropdown-content,
+        .dropdown:active .dropdown-content,
+        .dropdown:focus-within .dropdown-content{
+            display: block;
+        }
+        .hero-img{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        @media (max-width: 760px){
+            header{
+                width: 100%;
+                margin: 10px 0;
+                border-radius: 0;
+            }
+            .nav-menu{
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .dropdown-content{
+                position: static;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+       <a href="index.html"><h1><img src="logo.jpg" alt="logo" class="logo"></a><a href="index.html">Philo_tech Ltd</h1></a>
+    <header>
+    <ul class="nav-menu">
+        <li class="list"><a href="index.html">Home</a></li>
+        <li class="list"><a href="secondpage.html">about us</a></li>
+        <li class="list"><a href="thirdpage.html">Contact</a></li>
+        <li class="list"><a href="fourthpage.html">Services</a></li>
+        <li class="list dropdown" tabindex="0">
+            <span class="dropdown-title">More</span>
+            <div class="dropdown-content">
+                <a href="crypto.html">Crypto</a>
+                <a href="FCMB.html">FCMB</a>
+            </div>
+        </li>
+    </ul>
+    </header>
+    <img src="background.jpg" alt="logo" class="hero-img">
+    <h1 class="heading">Example of Header tag use</h1>
+    <h1 class="heading">Introduction</h1>
+    <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor tenetur dolorum nesciunt?</p>
+    <h2>Challenges:</h2>
+    <ul>
+        <li>Lorem ipsum dolor sit amet consectetur.</li><br>
+        <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officiis!</li>
+    </ul>
+    <h3>Article plan</h3>
+    <h1 class="heading">Querying</h1>   
+    <h2>Lorem ipsum dolor.</h2>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Itaque, culpa.</p>
+    <h2>Lorem, ipsum dol    or.</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+    <h1 class="heading">Referencess</h1>
+
+
+
+    <p>The following code is an example of a loop in javascript: <br>
+        for(var i=0; i<10; i++){ <br>
+            console.log(i); <br>
+        }<br>
+    </p>
+    <p><pre>           This text is preformatted <br>
+    It deserves spaces and line breaks</pre>
+    This text contains a <cite>citation</cite>. <br>
+    This text contains a <sup>supercript</sup>. <br>
+    This text contains a <sub>subsript</sub>. <br>
+    This text contains a <mark>highlighted word</mark>. <br> 
+    This is some text. <em>This text is emphasized</em>. <br>
+    This text contains a <del>deleted word</del>. <br>
+    This is some original text. <u>This is some new text that has been added.</u><br>
+    <u>This text was added on january 1st, 2022.</u><del>This text is deleted</del> <u>This text is added</u>
+
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0px;
+            padding: 0px;
+            background-color: cyan;
+        }
+
+        header {
+            width: min(1100px, calc(100% - 32px));
+            margin: 16px auto;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #06283d, #136f63);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .18);
+            font-size: 17px;
+            list-style-type: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .list {
+            display: block;
+            position: relative;
+        }
+
+        .list a,
+        .dropdown-title {
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 700;
+            transition: background-color .25s ease, color .25s ease;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: none;
+        }
+
+        img {
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            padding: 0px;
+            margin-bottom: -20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+        .heading{
+            text-align: center;
+        }
+
+        .dropdown {
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            min-width: 145px;
+            display: none;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 8px 10px;
+            border-radius: 6px;
+            color: #06283d;
+        }
+
+        .list a:hover,
+        .dropdown:hover .dropdown-title,
+        .dropdown:active .dropdown-title,
+        .dropdown:focus-within .dropdown-title {
+            background-color: #f6c85f;
+            color: #06283d;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f5f9;
+            color: #136f63;
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown:active .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .partners {
+            padding: 45px 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #06283d, #136f63, #f6c85f);
+            color: white;
+            text-align: center;
+        }
+
+        .partners h2 {
+            margin: 0 0 10px;
+            font-size: 34px;
+            animation: glowText 2.5s ease-in-out infinite alternate;
+        }
+
+        .partners p {
+            margin: 0 auto 28px;
+            max-width: 620px;
+            line-height: 1.6;
+        }
+
+        .partner-track {
+            display: flex;
+            gap: 22px;
+            width: max-content;
+            animation: partnerScroll 18s linear infinite;
+        }
+
+        .partner-card {
+            width: 190px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .14);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, .2);
+            transition: transform .35s ease, background-color .35s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-12px) scale(1.04);
+            background: rgba(255, 255, 255, .24);
+        }
+
+        .partner-card img {
+            width: 100%;
+            height: 115px;
+            margin: 0 0 12px;
+            border-radius: 8px;
+            object-fit: cover;
+            filter: saturate(1.1);
+        }
+
+        .partner-card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        @keyframes partnerScroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes glowText {
+            from {
+                text-shadow: 0 0 8px rgba(255, 255, 255, .4);
+            }
+
+            to {
+                text-shadow: 0 0 18px rgba(246, 200, 95, .95);
+            }
+        }
+
+        @media (max-width: 760px) {
+            header {
+                width: 100%;
+                margin: 10px 0;
+                border-radius: 0;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .dropdown-content {
+                position: static;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html">
+        <h1 id="heading"><img src="logo.jpg" alt="logo" class="logo">Philo_Tech LTD<h1>
+    </a>
+    <header>
+        <ul class="nav-menu">
+            <li class="list"><a href="index.html">Home</a></li>
+            <li class="list"><a href="secondpage.html">about us</a></li>
+            <li class="list"><a href="thirdpage.html">Contact</a></li>
+            <li class="list"><a href="fourthpage.html">Services</a></li>
+            <li class="list dropdown" tabindex="0">
+                <span class="dropdown-title">More</span>
+                <div class="dropdown-content">
+                    <a href="crypto.html">Crypto</a>
+                    <a href="FCMB.html">FCMB</a>
+                </div>
+            </li>
+        </ul>
+    </header>
+    <img src="background.jpg" alt="logo" class="hero-img">
+    <h1 class="heading">Welcome to My Web Page!</h1>
+    <p>This page illustrates how you can write proper HTML using only a text editor, such as Windows Notepad. You can
+        also download a free text editor, such as Crimson Editor, which is better than Notepad.</p>
+    <br>
+    <br>
+    <p>There is a small graphic after the period at the end of this sentence. <img src="logo.jpg" alt="logo" width="20">
+        The
+        graphic is in a file. The file is inside a folder named "images." </p>
+    <br>
+    <p>Link: <a href="https://mail.yahoo.com/">Yahoo!</a></p>
+    <p>Another link: <a href="https://valuemaxonline.com/">Another Web Page</a></p>
+    <P>Note the way the BR tag works in the two lines above.</P>
+    <h1 class="heading">Four types of link</h1>
+    <h2>Unordered list</h2>
+    <ul>
+        <li>Name</li>
+        <li>Age</li>
+    </ul>
+    <h2>Ordered List</h2>
+    <ol>
+        <li>Name</li>
+        <li>Age</li>
+    </ol>
+    <h2>Nested list</h2>
+    <ul>
+        <li>Bio</li>
+    </ul>
+    <ol>
+        <li>Name</li>
+        <li>Age</li>
+    </ol>
+
+    <h2>Describtive List</h2>
+    <dl>
+        <dt>HTML</dt>
+        <dd>Hyper text markup language</dd>
+    </dl>
+
+    <section class="partners">
+        <h2>Our Partners</h2>
+        <p>Inspired by peace-building partner sections, this area uses only CSS effects, hover transitions, gradients and animation.</p>
+        <div class="partner-track">
+            <div class="partner-card">
+                <img src="contact.jpeg" alt="community partner">
+                <h3>Community Care</h3>
+            </div>
+            <div class="partner-card">
+                <img src="home.jpeg" alt="housing partner">
+                <h3>Safe Homes</h3>
+            </div>
+            <div class="partner-card">
+                <img src="secure.jpeg" alt="security partner">
+                <h3>Peace Shield</h3>
+            </div>
+            <div class="partner-card">
+                <img src="mouse.jpeg" alt="digital partner">
+                <h3>Digital Reach</h3>
+            </div>
+            <div class="partner-card">
+                <img src="logo.jpg" alt="technology partner">
+                <h3>Philo Tech</h3>
+            </div>
+            <div class="partner-card">
+                <img src="contact.jpeg" alt="community partner">
+                <h3>Community Care</h3>
+            </div>
+            <div class="partner-card">
+                <img src="home.jpeg" alt="housing partner">
+                <h3>Safe Homes</h3>
+            </div>
+            <div class="partner-card">
+                <img src="secure.jpeg" alt="security partner">
+                <h3>Peace Shield</h3>
+            </div>
+            <div class="partner-card">
+                <img src="mouse.jpeg" alt="digital partner">
+                <h3>Digital Reach</h3>
+            </div>
+            <div class="partner-card">
+                <img src="logo.jpg" alt="technology partner">
+                <h3>Philo Tech</h3>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

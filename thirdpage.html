@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact us</title>
+    <style> 
+        * {
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0px;
+            padding: 0px;
+           background-color: cyan;
+        }
+        header{
+            width: min(1100px, calc(100% - 32px));
+            margin: 16px auto;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #06283d, #136f63);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .18);
+            font-size: 17px;
+            list-style-type: none;
+        }
+        .nav-menu{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .list{
+            display: block;
+            position: relative;
+        }
+        .list a,
+        .dropdown-title{
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 700;
+            transition: background-color .25s ease, color .25s ease;
+        }
+        .dropdown{
+            cursor: pointer;
+        }
+        .dropdown-content{
+            min-width: 145px;
+            display: none;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 10;
+        }
+        .dropdown-content a{
+            display: block;
+            padding: 8px 10px;
+            border-radius: 6px;
+            color: #06283d;
+        }
+        .list a:hover,
+        .dropdown:hover .dropdown-title,
+        .dropdown:active .dropdown-title,
+        .dropdown:focus-within .dropdown-title{
+            background-color: #f6c85f;
+            color: #06283d;
+        }
+        .dropdown-content a:hover{
+            background-color: #f1f5f9;
+            color: #136f63;
+        }
+        .dropdown:hover .dropdown-content,
+        .dropdown:active .dropdown-content,
+        .dropdown:focus-within .dropdown-content{
+            display: block;
+        }
+    
+        a{
+            text-decoration: none;
+        }
+        a:hover{
+            text-decoration: none;
+        }
+        form{
+            margin: auto;
+            width: fit-content;
+            height: fit-content;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            background-color: black;
+        }
+        fieldset{
+            margin: 0;
+            padding: 0;
+            border-radius: 20px;
+        }
+        .logo{
+            padding: 0px;
+            margin-bottom: -20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+        img{
+            margin-bottom: 15px;
+        }
+        .hero-img{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        @media (max-width: 760px){
+            header{
+                width: 100%;
+                margin: 10px 0;
+                border-radius: 0;
+            }
+            .nav-menu{
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .dropdown-content{
+                position: static;
+                margin-top: 8px;
+            }
+        }
+        </style>
+</head>
+<body>
+       <a href="index.html"><h1><img src="logo.jpg" alt="logo" class="logo"></a><a href="index.html">Philo_tech Ltd</h1></a>
+    <header>
+       <ul class="nav-menu">
+        <li class="list"><a href="index.html">Home</a></li>
+        <li class="list"><a href="secondpage.html">about us</a></li>
+        <li class="list"><a href="thirdpage.html">Contact</a></li>
+        <li class="list"><a href="fourthpage.html">Services</a></li>
+        <li class="list dropdown" tabindex="0">
+            <span class="dropdown-title">More</span>
+            <div class="dropdown-content">
+                <a href="crypto.html">Crypto</a>
+                <a href="FCMB.html">FCMB</a>
+            </div>
+        </li>
+    </ul>
+    </header>
+    <img src="background.jpg" alt="logo" class="hero-img">
+    
+    <form>
+        <fieldset>
+            <legend><h1>Add Educational Details</h1></legend>
+            <label for="Exact Title in Original Language">*Exact Title in Original Language:</label> &nbsp;&nbsp;&nbsp;
+            <input type="text" id="Exact Title in Original Language" required> <br> <br>
+            <label for="Title of the degree diploma in English or French language eg Bachelor in law">*Title of the degree diploma in English or French language eg Bachelor in law:</label>&nbsp;&nbsp;&nbsp;
+            <input type="text" id="Title of the degree diploma in English or French language eg Bachelor in law"><br> <br>
+            <label for="Degree/Diploma obtained">*Degree/Diploma obtained:</label>&nbsp;&nbsp;
+            <input type="radio" name="Degree/Diploma obtained" id="Yes" value="Yes">
+            <label for="Yes">Yes</label>
+            <input type="radio" name="Degree/Diploma obtained" id="No" value="No">
+            <label for="No">No</label><br> <br>
+            <label for="Attended">*Attended:</label> &nbsp;&nbsp;
+            <label for="From">From</label>
+            <input type="date" name="Attended" id="From:" value="From">&nbsp;
+            <label for="To">To</label>
+            <input type="date" name="Attended" id="To" value="To"> <br> <br>
+            <label for="Type of Institution">*Type of Institution:</label>&nbsp;&nbsp;
+            <select name="Type of Institution" id="Type of Institution">
+                <option value="">Your Institution</option>
+                <option value="UI">University of Ibadan</option>
+                <option value="OXFORD">University of Oxford</option>
+                <option value="HAVARD">Harvard University</option>
+            </select><br> <br>
+            <label for="Country">*Country:</label>&nbsp;&nbsp;
+            <select name="Country" id="Country">
+                <option value="">Your Country</option>
+                <option value="NIG">Nigeria</option>
+                <option value="UK">Uniited Kingdom</option>
+                <option value="USA">Uniited States of America</option>
+            </select><br> <br>
+            <label for="City Where attended">*City Where attended:</label>&nbsp;&nbsp;
+            <input type="text" id="City Where attended"><br> <br>
+            <label for="Please enter name of Institution">*Please enter name of Institution:</label>&nbsp;&nbsp;
+            <input type="text" id="Please enter name of Institution"><br> <br>
+            <label for="Institution Web Site">Institution Web Site:</label>&nbsp;&nbsp;
+            <input type="text" id="Institution Web Site"><br> <br>
+            <label for="Main Course of Study">*Main Course of Study:</label>&nbsp;&nbsp;
+            <select name="Main Course of Study" id="Main Course of Study">
+                <option value="">Your Course</option>
+                <option value="CSC">Computer Science</option>
+                <option value="PSY">Psychology</option>
+                <option value="MAT">Mathematics</option>
+            </select><br> <br>
+            <label for="Field of Study">*Field of Study:</label>&nbsp;&nbsp;
+            <select name="Field of Study" id="Field of Study">
+                <option value="">Your field</option>
+                <option value="">Computing</option>
+                <option value="">Social Science</option>
+                <option value="">Education</option>
+            </select><br> <br>
+            <label for="Specialization">Specialization:</label>&nbsp;&nbsp;
+            <input type="text" id="Specialization"><br> <br>
+            <label for="Enrollment Status">*Enrollment Status:</label>&nbsp;&nbsp;
+            <input type="radio" name="Enrollment Status" id="Full_Time" value="Full_Time" >
+            <label for="Full_Time">Full_Time</label>
+            <input type="radio" name="Enrollment Status" id="Part_Time" value="Part_Time">
+            <label for="Part_Time">Part_Time</label><br> <br>
+            <Label for="Teaching Method">*Teaching Method:</Label>&nbsp;&nbsp;
+            <select name="Teaching Method" id="Teaching Method">
+                <option value="">Choose Teaching Method</option>
+                <option value="">Physical</option>
+                <option value="">Online</option>
+            </select> <br> <br>
+            <label for="Additional Comments">Additional Comments:<label>&nbsp;&nbsp;
+            <input type="text" id="Additional Comments"><br> <br>
+            <p>if your exact choice is not listed in the drop-down menus, please select the closest relevant option and explain in the "Additional Comments".</p>
+            
+        </fieldset>
+    </form>
+</body>
+</html>
