@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,105 +9,137 @@
         * {
             box-sizing: border-box;
         }
-        body{
-            margin: 0;
-            padding: 0;
-           background-color: cyan;
+
+        body {
+            margin: 0px;
+            padding: 0px;
+            background-color: cyan;
         }
-        header{
+
+        header {
+            margin-top: -50px;
             width: min(1100px, calc(100% - 32px));
-            margin: 16px auto;
-            padding: 12px 18px;
+            margin-left: 500px;
             border-radius: 8px;
-            background: linear-gradient(135deg, #06283d, #136f63);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, .18);
             font-size: 17px;
             list-style-type: none;
         }
-        .nav-menu{
+
+        .nav-menu {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 15px;
             margin: 0;
             padding: 0;
             list-style: none;
         }
-        .list{
+
+        .list {
             display: block;
             position: relative;
         }
-        .list a,
-        .dropdown-title{
+
+        .list a {
             display: block;
             padding: 10px 15px;
             border-radius: 6px;
-            color: white;
+            color: crimson;
             font-weight: 700;
             transition: background-color .25s ease, color .25s ease;
         }
-        .dropdown{
-            cursor: pointer;
-        }
-        .dropdown-content{
-            min-width: 145px;
-            display: none;
-            padding: 8px;
-            border-radius: 8px;
-            background-color: white;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
-            position: absolute;
-            top: 100%;
-            right: 0;
-            z-index: 10;
-        }
-        .dropdown-content a{
+
+        .dropdown-title {
             display: block;
-            padding: 8px 10px;
+            padding: 10px 15px;
             border-radius: 6px;
-            color: #06283d;
+            color: crimson;
+            font-weight: 700;
+            transition: background-color .25s ease, color .25s ease;
         }
-        .list a:hover,
-        .dropdown:hover .dropdown-title,
-        .dropdown:active .dropdown-title,
-        .dropdown:focus-within .dropdown-title{
-            background-color: #f6c85f;
-            color: #06283d;
-        }
-        .dropdown-content a:hover{
-            background-color: #f1f5f9;
-            color: #136f63;
-        }
-        .dropdown:hover .dropdown-content,
-        .dropdown:active .dropdown-content,
-        .dropdown:focus-within .dropdown-content{
-            display: block;
-        }
-        .heading{
-            text-align: center;
-        }
-        a{
+
+        a {
             text-decoration: none;
         }
-        a:hover{
+
+        a:hover {
             text-decoration: none;
         }
-        img{
-            margin-bottom: 15px;
-        }   
-        .hero-img{
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-        }
-        .logo{
+
+
+
+        .logo {
             padding: 0px;
             margin-bottom: -20px;
             width: 50px;
             height: 50px;
             border-radius: 50%;
         }
-        table{
+
+        .heading {
+            text-align: center;
+        }
+
+        .dropdown {
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            min-width: 145px;
+            display: none;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 8px 10px;
+            border-radius: 6px;
+            color: crimson;
+        }
+
+        .list a:hover,
+        .dropdown:hover .dropdown-title,
+        .dropdown:active .dropdown-title,
+        .dropdown:focus-within .dropdown-title {
+            background-color: #f6c85f;
+            color: #06283d;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f5f9;
+            color: #136f63;
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown:active .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-top: 50px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            padding: 0px;
+            margin-bottom: -20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        table {
             margin: left;
             border: 1px solid black;
             border-collapse: collapse;
@@ -116,53 +149,64 @@
             text-align: center;
             margin-bottom: -470px;
         }
-        .Secondtable{
+
+        .Secondtable {
             margin-left: 650px;
         }
-        td,th{
+
+        td,
+        th {
             border: 1px solid black;
             padding: 20px;
         }
-        tr:hover{
+
+        tr:hover {
             background: grey;
             color: yellow;
         }
-        tr:nth-child(even){
+
+        tr:nth-child(even) {
             background: grey;
         }
-        @media (max-width: 760px){
-            header{
+
+        @media (max-width: 760px) {
+            header {
                 width: 100%;
                 margin: 10px 0;
                 border-radius: 0;
             }
-            .nav-menu{
+
+            .nav-menu {
                 flex-direction: column;
                 align-items: stretch;
             }
-            .dropdown-content{
+
+            .dropdown-content {
                 position: static;
                 margin-top: 8px;
             }
         }
     </style>
 </head>
+
 <body>
-    <a href="index.html"><h1><img src="logo.jpg" alt="logo" class="logo"><a href="index.html">Philo_tech Ltd</h1></a>
+    <a href="index.html">
+        <h1><img src="logo.jpg" alt="logo" class="logo"><a href="index.html">Philo_tech Ltd</h1>
+    </a>
     <header>
-    <ul class="nav-menu">
-        <li class="list"><a href="index.html">Home</a></li>
-        <li class="list"><a href="secondpage.html">about us</a></li>
-        <li class="list"><a href="thirdpage.html">Contact</a></li>
-        <li class="list"><a href="fourthpage.html">Services</a></li>
-        <li class="list dropdown" tabindex="0">
-            <span class="dropdown-title">More</span>
-            <div class="dropdown-content">
-                <a href="crypto.html">Crypto</a>
-                <a href="FCMB.html">FCMB</a>
-            </div>
-        </li>
-    </ul>
+        <ul class="nav-menu">
+            <li class="list"><a href="index.html">Home</a></li>
+            <li class="list"><a href="secondpage.html">about us</a></li>
+            <li class="list"><a href="thirdpage.html">Contact</a></li>
+            <li class="list"><a href="fourthpage.html">Services</a></li>
+            <li class="list dropdown" tabindex="0">
+                <span class="dropdown-title">More</span>
+                <div class="dropdown-content">
+                    <a href="crypto.html">Crypto</a>
+                    <a href="FCMB.html">FCMB</a>
+                </div>
+            </li>
+        </ul>
     </header>
     <img src="background.jpg" alt="logo" class="hero-img">
     <table border="1" cellpadding="0" cellspacing="0">
@@ -208,9 +252,9 @@
             <td>Maths</td>
         </tr>
     </table>
-<br>
-<br>
-<br>
+    <br>
+    <br>
+    <br>
     <table border="1" cellpadding="0" cellspacing="0" class="Secondtable">
         <tr>
             <td rowspan="2">Days</td>
@@ -298,4 +342,5 @@
         </tr>
     </table>
 </body>
+
 </html>

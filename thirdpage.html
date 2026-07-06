@@ -5,81 +5,120 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact us</title>
     <style> 
-        * {
+     * {
             box-sizing: border-box;
         }
-        body{
+
+        body {
             margin: 0px;
             padding: 0px;
-           background-color: cyan;
+            background-color: cyan;
         }
-        header{
+
+        header {
+            margin-top: -50px;
             width: min(1100px, calc(100% - 32px));
-            margin: 16px auto;
-            padding: 12px 18px;
+            margin-left: 500px;
             border-radius: 8px;
-            background: linear-gradient(135deg, #06283d, #136f63);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, .18);
             font-size: 17px;
             list-style-type: none;
         }
-        .nav-menu{
+
+        .nav-menu {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 15px;
             margin: 0;
             padding: 0;
             list-style: none;
         }
-        .list{
+
+        .list {
             display: block;
             position: relative;
         }
-        .list a,
-        .dropdown-title{
+
+        .list a {
             display: block;
             padding: 10px 15px;
             border-radius: 6px;
-            color: white;
+            color: crimson;
             font-weight: 700;
             transition: background-color .25s ease, color .25s ease;
         }
-        .dropdown{
+
+        .dropdown-title {
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: crimson;
+            font-weight: 700;
+            transition: background-color .25s ease, color .25s ease;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: none;
+        }
+
+
+
+        .logo {
+            padding: 0px;
+            margin-bottom: -20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .heading {
+            text-align: center;
+        }
+
+        .dropdown {
             cursor: pointer;
         }
-        .dropdown-content{
+
+        .dropdown-content {
             min-width: 145px;
             display: none;
             padding: 8px;
             border-radius: 8px;
-            background-color: white;
+            background-color: #ffffff;
             box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
             position: absolute;
             top: 100%;
             right: 0;
             z-index: 10;
         }
-        .dropdown-content a{
+
+        .dropdown-content a {
             display: block;
             padding: 8px 10px;
             border-radius: 6px;
-            color: #06283d;
+            color: crimson;
         }
+
         .list a:hover,
         .dropdown:hover .dropdown-title,
         .dropdown:active .dropdown-title,
-        .dropdown:focus-within .dropdown-title{
+        .dropdown:focus-within .dropdown-title {
             background-color: #f6c85f;
             color: #06283d;
         }
-        .dropdown-content a:hover{
+
+        .dropdown-content a:hover {
             background-color: #f1f5f9;
             color: #136f63;
         }
+
         .dropdown:hover .dropdown-content,
         .dropdown:active .dropdown-content,
-        .dropdown:focus-within .dropdown-content{
+        .dropdown:focus-within .dropdown-content {
             display: block;
         }
     
@@ -117,6 +156,7 @@
             width: 100%;
             height: 300px;
             object-fit: cover;
+            margin-top: 50px;
         }
         @media (max-width: 760px){
             header{
