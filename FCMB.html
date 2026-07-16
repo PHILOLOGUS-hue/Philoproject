@@ -1,661 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>FCMB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            color: #111827;
-            background-color: #ffffff;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 12px;
-        }
-
-        .top {
-            height: 82px;
-            padding-left: 86px;
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            background-color: #ffffff;
+        .marquee {
             overflow: hidden;
-        }
-
-        .logo {
-            width: 63px;
-            height: 67px;
-            object-fit: contain;
-        }
-
-        .project-nav {
-            margin: 16px auto;
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-size: 17px;
-        }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 30px;
-            margin-left: 700px;
-            padding: 0;
-            list-style: none;
-        }
-
-        .list {
-            display: block;
             position: relative;
         }
 
-        .list a,
-        .dropdown-title {
-            display: block;
-            padding: 10px 15px;
-            border-radius: 6px;
-            color: crimson;
-            font-weight: 700;
-            text-decoration: none;
-            transition: background-color .25s ease, color .25s ease;
-        }
-
-        .dropdown {
-            cursor: pointer;
-        }
-
-        .dropdown-content {
-            min-width: 145px;
-            display: none;
-            padding: 8px;
-            border-radius: 8px;
-            background-color: #ffffff;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
-            position: absolute;
-            top: 100%;
-            right: 0;
-            z-index: 10;
-        }
-
-        .dropdown-content a {
-            display: block;
-            padding: 8px 10px;
-            border-radius: 6px;
-            color: #06283d;
-        }
-
-        .list a:hover,
-        .dropdown:hover .dropdown-title,
-        .dropdown:active .dropdown-title,
-        .dropdown:focus-within .dropdown-title {
-            background-color: #f6c85f;
-            color: #06283d;
-        }
-
-        .dropdown-content a:hover {
-            background-color: #f1f5f9;
-            color: #136f63;
-        }
-
-        .dropdown:hover .dropdown-content,
-        .dropdown:active .dropdown-content,
-        .dropdown:focus-within .dropdown-content {
-            display: block;
-        }
-
-        .online {
-            margin: 0;
-            height: 40px;
-            background-color: #4f258b;
-        }
-
-        .online span {
-            width: 400px;
-            height: 40px;
-            margin-left: 76px;
-            padding-left: 34px;
-            display: flex;
-            align-items: center;
-            color: #000000;
-            background-color: #fdb913;
-            font-weight: 700;
-            position: relative;
-        }
-
-        /* .lock::before{
-    content: "";
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #f3f4f6 url("pad.png") center / 12px 12px no-repeat;
-    position: absolute;
-    left: 10px;
-} */
-
-        .page {
-            width: min(1186px, calc(100% - 32px));
-            margin: 15px auto 20px;
-        }
-
-        .welcome {
-            padding: 7px 0 9px 11px;
-            border-left: 3px solid #fdb913;
-        }
-
-        .welcome h4 {
-            margin: 0 0 11px;
-            color: #4f7fc2;
-            font-size: 14px;
-        }
-
-        .welcome h1 {
-            margin: 0;
-            color: #111827;
-            font-size: 28px;
-            line-height: 1;
-        }
-
-        .notice p {
-            margin: 0 0 20px 12px;
-            color: #8b95a1;
-            line-height: 1.6;
-        }
-
-        .notice span {
-            color: #ff0000;
-        }
-
-        .login-area {
-            display: flex;
-            gap: 30px;
-            align-items: stretch;
-        }
-
-        .login-card {
-            flex: 0 0 370px;
-            padding: 12px 8px 72px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #4f258b 0%, #9b1f86 48%, #fdb913 100%);
-            box-shadow: 0 18px 35px rgba(79, 37, 139, .24);
-        }
-
-        .login-card form {
-            height: 239px;
-            padding: 25px 16px 11px;
-            background: linear-gradient(180deg, #ffffff 0%, #fff7df 100%);
-            border: 1px solid rgba(255, 255, 255, .75);
-            border-radius: 10px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75);
-        }
-
-        .login-card label {
-            display: inline-block;
-            margin-bottom: 8px;
-            color: #243246;
-        }
-
-        .login-card input[type="text"],
-        .login-card input[type="password"] {
-            width: 100%;
-            height: 31px;
-            margin-bottom: 15px;
-            border: 1px solid #c8c8c8;
-            box-shadow: inset 0 1px 3px rgba(0, 0, 0, .12);
-        }
-
-        .remember {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin: 1px 0 14px;
-        }
-
-        .remember input {
-            width: 13px;
-            height: 13px;
-            margin: 0;
-        }
-
-        .remember label {
-            margin: 0;
-        }
-
-        .login-card button {
-            width: 84px;
-            height: 37px;
-            border: 1px solid #000000;
-            border-radius: 4px;
-            background-color: #fdb913;
-            color: #000000;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .login-card a {
-            margin-left: 5px;
-            color: #008ccf;
-            font-size: 14px;
-            text-decoration: none;
-        }
-
-        .promo {
-            flex: 0 0 370px;
-        }
-
-        .promo img {
-            width: 100%;
-            height: 321px;
-            display: block;
-            object-fit: cover;
-        }
-
-        .help-card {
-            flex: 1;
-            min-height: 321px;
-            padding: 36px 16px 40px;
-            border: 1px solid #dedede;
-            border-radius: 4px;
-            background: linear-gradient(#ffffff, #f1f1f1);
-            position: relative;
-        }
-
-        .help-card p {
-            margin: 0;
-        }
-
-        .help-title {
-            color: #0f172a;
-            font-size: 22px;
-        }
-
-        .help-title i {
-            color: #4b5563;
-            font-weight: 700;
-        }
-
-        .help-subtitle {
-            color: #8b95a1;
-            font-size: 13px;
-        }
-
-        .contact {
-            margin-top: 20px !important;
-            color: #000000;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 1.7;
-        }
-
-        .secure-title {
-            margin-top: 13px !important;
-            color: #000000;
-            font-size: 22px;
-        }
-
-        .secure-text {
-            width: calc(100% - 78px);
-            margin-top: 10px !important;
-            color: #9198a1;
-            font-weight: 700;
-            line-height: 1.65;
-        }
-
-        .padlock {
-            width: 48px;
-            position: absolute;
-            right: 18px;
-            top: 145px;
-        }
-
-        .help-card button {
-            width: 102px;
-            height: 23px;
-            border: 1px solid #000000;
-            background-color: #fdb913;
-            color: #000000;
-            font-size: 10px;
-            font-weight: 700;
-            position: absolute;
-            right: 15px;
-            bottom: 40px;
-            cursor: pointer;
-        }
-
-        .services-panel {
-            width: calc(100% - 400px);
-            margin: 20px 0 26px 400px;
-        }
-
-        .services {
-            min-height: 129px;
-            display: grid;
-            grid-template-columns: 160px 1fr 1.45fr 1.15fr;
-            border: 1px solid #d7d7d7;
-            border-radius: 4px;
-            overflow: hidden;
-            background-color: #ffffff;
-        }
-
-        .services-title {
-            margin: 0;
-            padding: 43px 15px 20px;
-            background: linear-gradient(#ffb900, #ed8f00);
-            color: #000000;
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1.05;
-        }
-
-        .service-item {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            padding: 28px 10px 16px 18px;
-            border-left: 1px solid #e5e5e5;
-        }
-
-        .service-item img {
-            width: 42px;
-            height: 42px;
-            object-fit: contain;
-        }
-
-        .service-item ul {
-            margin: 14px 0 0;
-            padding-left: 12px;
-            color: #008cd2;
-            line-height: 1.65;
-            list-style-position: outside;
-        }
-
-        .service-item li::marker {
-            color: #f3a000;
-            font-size: 6px;
-        }
-
-        .connect {
-            margin-top: 2px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 115px;
-        }
-
-        .connect p {
-            margin: 0;
-            color: #0097df;
-            font-size: 14px;
-            font-weight: 400;
-        }
-
-        .socials {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .loggos {
-            width: 36px;
-            height: 36px;
-            object-fit: cover;
-        }
-
-        footer {
-            width: 100%;
-            min-height: 80px;
-            margin: 0;
-            padding: 22px 60px;
-            background-color: #4b4b4b;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 1.8;
-            text-align: center;
-        }
-
-        footer p {
-            margin: 0;
-        }
-
-        .caveat-track {
-            flex: 1;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-        }
-
-
-        .caveat {
-            min-width: max-content;
-            padding: 20px 0;
-            font-weight: bold;
-            margin: 0;
-            font-size: 20px;
-            animation: caveatScroll 15s linear infinite;
+        .marquee-track {
+            display: inline-flex;
             white-space: nowrap;
+            width: max-content;
+            transform: translateX(100%);
+            animation: marquee-scroll 12s linear infinite;
+            will-change: transform;
         }
 
-        @keyframes caveatScroll {
-            from {
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-scroll {
+            0% {
                 transform: translateX(100%);
             }
-
-            to {
-                transform: translateX(-100%);
+            100% {
+                transform: translateX(-120%);
             }
         }
 
-        @media (max-width: 760px) {
-            body {
-                min-height: 100vh;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                background: linear-gradient(135deg, #4f258b, #bd2293, #fdb913);
-            }
-
-            .project-nav {
-                width: 100%;
-                margin: 10px 0;
-                border-radius: 0;
-            }
-
-            .nav-menu {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .dropdown-content {
-                position: static;
-                margin-top: 8px;
-            }
-
-            .top,
-            .online,
-            .welcome,
-            .notice,
-            .promo,
-            .help-card,
-            .services-panel,
-            footer {
-                display: none;
-            }
-
-            .page {
-                width: 100%;
-                margin: 0;
-                padding: 18px;
-            }
-
-            .login-area {
-                display: block;
-            }
-
-            .login-card {
-                width: min(100%, 390px);
-                margin: 0 auto;
-                padding: 12px;
-                flex: none;
-            }
-
-            .login-card form {
-                height: auto;
-                min-height: 250px;
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track {
+                animation: none;
             }
         }
     </style>
-
 </head>
-
-<body>
-    <nav class="project-nav">
-        <ul class="nav-menu">
-            <li class="list"><a href="index.html">Home</a></li>
-            <li class="list"><a href="secondpage.html">About us</a></li>
-            <li class="list"><a href="thirdpage.html">Contact</a></li>
-            <li class="list"><a href="fourthpage.html">Services</a></li>
-            <li class="list dropdown" tabindex="0">
-                <span class="dropdown-title">More</span>
-                <div class="dropdown-content">
-                    <a href="crypto.html">Crypto</a>
-                    <a href="FCMB.html">FCMB</a>
+<body class="min-h-screen bg-slate-100 text-slate-800">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <nav class="relative rounded-2xl bg-slate-900 px-4 py-4 text-white shadow-xl">
+            <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex items-center justify-between gap-3 lg:w-auto">
+                    <a href="index.html" class="flex items-center gap-3 text-lg font-semibold">
+                        <img src="FCMB.jpeg" alt="FCMB logo" class="h-10 w-10 rounded-full object-cover">
+                        <span>FCMB Online</span>
+                    </a>
+                    <button id="mobile-menu-toggle" class="rounded-full border border-white/20 p-2.5 text-white transition hover:bg-white/10 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" type="button">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
                 </div>
-            </li>
-        </ul>
-    </nav>
 
-    <header class="top">
-        <img src="FCMB.jpeg" alt="FCMB logo" class="logo">
-        <div class="caveat-track">
-            <p class="caveat">
-                Caveat: " This is a student project, not an attempt to clone the existing web page"
-            </p>
-        </div>
-    </header>
-
-    <p class="online"><span class="lock">Online Business Banking</span></p>
-
-    <main class="page">
-        <section class="welcome">
-            <h4>Welcome To</h4>
-            <h1>FCMB Online</h1>
-        </section>
-
-        <section class="notice">
-            <p>
-                Your User ID and Password are confidential NEVER disclose them to anyone.
-                <br><span>Your Session Timed Out ! Kindly Login Again To Use The Application</span>
-            </p>
-        </section>
-
-        <section class="login-area">
-            <div class="login-card">
-                <form action="">
-                    <label>Login Name</label>
-                    <input type="text">
-
-                    <label>Password</label>
-                    <input type="password">
-
-                    <div class="remember">
-                        <input type="checkbox" id="remember">
-                        <label for="remember">Remember me on this computer</label>
+                <div class="absolute left-0 right-0 top-full z-50 mt-3 hidden w-full flex-col gap-2 rounded-2xl border border-white/10 bg-slate-950/60 p-3 shadow-inner lg:static lg:mt-0 lg:flex lg:w-auto lg:flex-row lg:items-center lg:justify-end lg:gap-3 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none" id="mobile-menu">
+                    <a class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10" href="index.html">Home</a>
+                    <a class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10" href="secondpage.html">About us</a>
+                    <a class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10" href="thirdpage.html">Contact</a>
+                    <a class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10" href="fourthpage.html">Services</a>
+                    <div class="group relative ml-1">
+                        <button class="rounded-full px-4 py-2 text-left text-sm font-semibold transition hover:bg-white/10" type="button">More</button>
+                        <div class="mt-2 grid gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-2 shadow-lg lg:absolute lg:left-0 lg:top-full lg:mt-2 lg:w-44 lg:invisible lg:opacity-0 lg:transition lg:group-hover:visible lg:group-hover:opacity-100 lg:group-focus-within:visible lg:group-focus-within:opacity-100">
+                            <a class="block rounded-lg px-3 py-2 text-sm hover:bg-slate-700" href="crypto.html">Crypto</a>
+                            <a class="block rounded-lg px-3 py-2 text-sm hover:bg-slate-700" href="FCMB.html">FCMB</a>
+                        </div>
                     </div>
-
-                    <button>Login</button>
-                    <a href="#">Click Here to Register...</a>
-                </form>
+                </div>
             </div>
+        </nav>
 
-            <div class="promo">
-                <img src="FCMB2.jpeg" alt="FCMB Business App is now live">
+        <header class="mt-6 flex flex-col gap-4 rounded-3xl bg-white p-4 shadow-lg sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div class="flex min-w-0 items-center gap-4">
+                <img src="FCMB.jpeg" alt="FCMB logo" class="h-16 w-16 shrink-0 rounded-full object-cover">
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-slate-500">Student Project</p>
+                    <div class="marquee mt-2 overflow-hidden rounded-full bg-transparent px-3 py-2">
+                        <div class="marquee-track flex w-max items-center text-base font-bold text-slate-800">
+                            <span class="whitespace-nowrap">Caveat: This is a student project, not a clone of the existing page.</span>
+                        </div>
+                    </div>
+                </div>
             </div>
+            <div class="rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-900">Online Business Banking</div>
+        </header>
 
-            <aside class="help-card">
-                <p class="help-title">Having Trouble <i>Signing In?</i></p>
-                <p class="help-subtitle">Call us or send us an email</p>
-                <p class="contact">
-                    Email: customerservice@fcmb.com <br>
-                    Telephone: 07003290000 or 01-2798800
+        <main class="mt-8 space-y-8">
+            <section class="rounded-3xl border border-amber-200 bg-white p-6 shadow-lg sm:p-8">
+                <h4 class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">Welcome To</h4>
+                <h1 class="mt-2 text-3xl font-bold text-slate-900">FCMB Online</h1>
+                <p class="mt-4 max-w-3xl text-slate-600">
+                    Your User ID and Password are confidential. Never disclose them to anyone.
+                    <span class="block pt-2 font-semibold text-red-600">Your session timed out. Kindly log in again to use the application.</span>
                 </p>
-                <p class="secure-title">How to secure your account</p>
-                <p class="secure-text">
-                    FCMB will never solicit your personal or security
-                    information by email or by phone. Please refer to our security
-                    page.
-                </p>
-                <img src="secure.jpeg" alt="" class="padlock">
-                <button>FIND OUT MORE</button>
-            </aside>
-        </section>
+            </section>
 
-        <section class="services-panel">
-            <div class="services">
-                <p class="services-title">
-                    Putting your<br>
-                    banking needs<br>
-                    first
-                </p>
-
-                <div class="service-item">
-                    <img src="home.jpeg" alt="find">
-                    <ul>
-                        <li>Where to find a branch</li>
-                        <li>Where to find ATM</li>
-                    </ul>
+            <section class="grid gap-6 xl:grid-cols-[1.1fr_0.9fr_1.1fr]">
+                <div class="rounded-3xl bg-gradient-to-br from-violet-700 via-fuchsia-700 to-amber-400 p-5 shadow-xl">
+                    <form class="rounded-2xl bg-gradient-to-b from-white to-amber-50 p-5">
+                        <label class="mb-2 block text-sm font-semibold text-slate-700">Login Name</label>
+                        <input class="mb-4 w-full rounded-lg border border-slate-300 px-3 py-2" type="text">
+                        <label class="mb-2 block text-sm font-semibold text-slate-700">Password</label>
+                        <input class="mb-4 w-full rounded-lg border border-slate-300 px-3 py-2" type="password">
+                        <label class="mb-4 flex items-center gap-2 text-sm text-slate-700">
+                            <input type="checkbox">
+                            Remember me on this computer
+                        </label>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button class="rounded-lg bg-amber-400 px-4 py-2 font-semibold text-slate-900">Login</button>
+                            <a class="text-sm font-semibold text-sky-600" href="#">Click Here to Register...</a>
+                        </div>
+                    </form>
                 </div>
 
-                <div class="service-item">
-                    <img src="mouse.jpeg" alt="open an account">
-                    <ul>
-                        <li>Open an account online</li>
-                        <li>Make payment online</li>
-                        <li>E-statements</li>
-                        <li>How to use the internet banking</li>
-                    </ul>
+                <div class="overflow-hidden rounded-3xl shadow-xl">
+                    <img src="FCMB2.jpeg" alt="FCMB Business App is now live" class="h-full w-full object-cover">
                 </div>
 
-                <div class="service-item">
-                    <img src="contact.jpeg" alt="contact us">
-                    <ul>
-                        <li>Telephone Banking</li>
-                        <li>Send us feedback by mail</li>
-                    </ul>
-                </div>
-            </div>
+                <aside class="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg">
+                    <p class="text-xl font-bold text-slate-900">Having Trouble <span class="font-semibold text-slate-500">Signing In?</span></p>
+                    <p class="mt-2 text-sm text-slate-500">Call us or send us an email</p>
+                    <p class="mt-5 text-sm font-semibold leading-7 text-slate-700">
+                        Email: customerservice@fcmb.com<br>
+                        Telephone: 07003290000 or 01-2798800
+                    </p>
+                    <p class="mt-5 text-xl font-bold text-slate-900">How to secure your account</p>
+                    <p class="mt-3 text-sm leading-7 text-slate-500">
+                        FCMB will never solicit your personal or security information by email or by phone. Please refer to our security page.
+                    </p>
+                    <div class="mt-6 flex items-center justify-between">
+                        <img src="secure.jpeg" alt="secure" class="h-12 w-12 rounded-full object-cover">
+                        <button class="rounded-lg bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-900">Find Out More</button>
+                    </div>
+                </aside>
+            </section>
 
-            <div class="connect">
-                <p>Connect with us:</p>
-                <div class="socials">
-                    <img src="FCMB.jpeg" alt="" class="loggos">
-                    <img src="FCMB2.jpeg" alt="" class="loggos">
-                    <img src="FCMB.jpeg" alt="" class="loggos">
-                    <img src="FCMB2.jpeg" alt="" class="loggos">
-                    <img src="FCMB.jpeg" alt="" class="loggos">
+            <section class="rounded-3xl bg-white p-6 shadow-lg sm:p-8">
+                <div class="grid gap-4 lg:grid-cols-[0.8fr_1fr_1fr_1fr]">
+                    <div class="rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 p-4 text-sm font-semibold leading-6 text-slate-900">
+                        Putting your banking needs first
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 p-4">
+                        <img src="home.jpeg" alt="find" class="h-10 w-10 rounded-full object-cover">
+                        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-sky-600">
+                            <li>Where to find a branch</li>
+                            <li>Where to find ATM</li>
+                        </ul>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 p-4">
+                        <img src="mouse.jpeg" alt="open an account" class="h-10 w-10 rounded-full object-cover">
+                        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-sky-600">
+                            <li>Open an account online</li>
+                            <li>Make payment online</li>
+                            <li>E-statements</li>
+                            <li>How to use the internet banking</li>
+                        </ul>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 p-4">
+                        <img src="contact.jpeg" alt="contact us" class="h-10 w-10 rounded-full object-cover">
+                        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-sky-600">
+                            <li>Telephone Banking</li>
+                            <li>Send us feedback by mail</li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-        </section>
-    </main>
+                <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p class="text-sm font-semibold text-sky-600">Connect with us:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <img src="FCMB.jpeg" alt="social" class="h-9 w-9 rounded-full object-cover">
+                        <img src="FCMB2.jpeg" alt="social" class="h-9 w-9 rounded-full object-cover">
+                        <img src="FCMB.jpeg" alt="social" class="h-9 w-9 rounded-full object-cover">
+                        <img src="FCMB2.jpeg" alt="social" class="h-9 w-9 rounded-full object-cover">
+                        <img src="FCMB.jpeg" alt="social" class="h-9 w-9 rounded-full object-cover">
+                    </div>
+                </div>
+            </section>
+        </main>
 
-    <footer>
-        <p>
-            This site ensures that all information sent to us via the
-            World Wide Web are encrypted. You can confirm the information
-            provided by our certificate issuer by clicking on the padlock
-            icon on your address bar. 2024 (c) First City Monument Bank Plc. A
-            <br>Member of First City Groups
-        </p>
-    </footer>
+        <footer class="mt-8 rounded-3xl bg-slate-800 px-6 py-6 text-center text-sm leading-7 text-slate-200 shadow-lg">
+            This site ensures that all information sent to us via the World Wide Web are encrypted. You can confirm the information provided by our certificate issuer by clicking on the padlock icon on your address bar. 2024 (c) First City Monument Bank Plc. A member of First City Groups.
+        </footer>
+    </div>
+<script>
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+
+    if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+            const isOpen = !menu.classList.contains('hidden');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+    }
+</script>
 </body>
-
 </html>

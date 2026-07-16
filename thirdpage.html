@@ -3,266 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Contact us</title>
-    <style> 
-     * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0px;
-            padding: 0px;
-            background-color: cyan;
-        }
-
-        header {
-            margin-top: -50px;
-            width: min(1100px, calc(100% - 32px));
-            margin-left: 500px;
-            border-radius: 8px;
-            font-size: 17px;
-            list-style-type: none;
-        }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .list {
-            display: block;
-            position: relative;
-        }
-
-        .list a {
-            display: block;
-            padding: 10px 15px;
-            border-radius: 6px;
-            color: crimson;
-            font-weight: 700;
-            transition: background-color .25s ease, color .25s ease;
-        }
-
-        .dropdown-title {
-            display: block;
-            padding: 10px 15px;
-            border-radius: 6px;
-            color: crimson;
-            font-weight: 700;
-            transition: background-color .25s ease, color .25s ease;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: none;
-        }
-
-
-
-        .logo {
-            padding: 0px;
-            margin-bottom: -20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-        }
-
-        .heading {
-            text-align: center;
-        }
-
-        .dropdown {
-            cursor: pointer;
-        }
-
-        .dropdown-content {
-            min-width: 145px;
-            display: none;
-            padding: 8px;
-            border-radius: 8px;
-            background-color: #ffffff;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
-            position: absolute;
-            top: 100%;
-            right: 0;
-            z-index: 10;
-        }
-
-        .dropdown-content a {
-            display: block;
-            padding: 8px 10px;
-            border-radius: 6px;
-            color: crimson;
-        }
-
-        .list a:hover,
-        .dropdown:hover .dropdown-title,
-        .dropdown:active .dropdown-title,
-        .dropdown:focus-within .dropdown-title {
-            background-color: #f6c85f;
-            color: #06283d;
-        }
-
-        .dropdown-content a:hover {
-            background-color: #f1f5f9;
-            color: #136f63;
-        }
-
-        .dropdown:hover .dropdown-content,
-        .dropdown:active .dropdown-content,
-        .dropdown:focus-within .dropdown-content {
-            display: block;
-        }
-    
-        a{
-            text-decoration: none;
-        }
-        a:hover{
-            text-decoration: none;
-        }
-        form{
-            margin: auto;
-            width: fit-content;
-            height: fit-content;
-            color: white;
-            padding: 20px;
-            border-radius: 20px;
-            background-color: black;
-        }
-        fieldset{
-            margin: 0;
-            padding: 0;
-            border-radius: 20px;
-        }
-        .logo{
-            padding: 0px;
-            margin-bottom: -20px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-        }
-        img{
-            margin-bottom: 15px;
-        }
-        .hero-img{
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            margin-top: 50px;
-        }
-        @media (max-width: 760px){
-            header{
-                width: 100%;
-                margin: 10px 0;
-                border-radius: 0;
-            }
-            .nav-menu{
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .dropdown-content{
-                position: static;
-                margin-top: 8px;
-            }
-        }
-        </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-       <a href="index.html"><h1><img src="logo.jpg" alt="logo" class="logo"></a><a href="index.html">Philo_tech Ltd</h1></a>
-    <header>
-       <ul class="nav-menu">
-        <li class="list"><a href="index.html">Home</a></li>
-        <li class="list"><a href="secondpage.html">about us</a></li>
-        <li class="list"><a href="thirdpage.html">Contact</a></li>
-        <li class="list"><a href="fourthpage.html">Services</a></li>
-        <li class="list dropdown" tabindex="0">
-            <span class="dropdown-title">More</span>
-            <div class="dropdown-content">
-                <a href="crypto.html">Crypto</a>
-                <a href="FCMB.html">FCMB</a>
+<body class="min-h-screen overflow-x-hidden bg-cyan-100 text-slate-800">
+    <div class="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+        <nav class="relative rounded-2xl bg-slate-900 px-4 py-4 text-white shadow-xl">
+            <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex items-center justify-between gap-3 lg:w-auto">
+                    <a href="index.html" class="flex items-center gap-3 text-lg font-semibold">
+                        <img src="logo.jpg" alt="logo" class="h-10 w-10 rounded-full">
+                        <span>Philo_Tech Ltd</span>
+                    </a>
+                    <button id="mobile-menu-toggle" class="rounded-full border border-white/20 p-2.5 text-white transition hover:bg-white/10 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" type="button">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="absolute left-0 right-0 top-full z-50 mt-3 hidden w-full flex-col gap-2 rounded-2xl border border-white/10 bg-slate-950/60 p-3 shadow-inner lg:static lg:mt-0 lg:flex lg:w-auto lg:flex-row lg:items-center lg:justify-end lg:gap-3 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none" id="mobile-menu">
+                    <a class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10" href="index.html">Home</a>
+                    <a class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10" href="secondpage.html">About us</a>
+                    <a class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10" href="thirdpage.html">Contact</a>
+                    <a class="rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10" href="fourthpage.html">Services</a>
+                    <div class="group relative ml-1">
+                        <button class="rounded-full px-4 py-2 text-left text-sm font-semibold transition hover:bg-white/10" type="button">More</button>
+                        <div class="mt-2 grid gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-2 shadow-lg lg:absolute lg:left-0 lg:top-full lg:mt-2 lg:w-44 lg:invisible lg:opacity-0 lg:transition lg:group-hover:visible lg:group-hover:opacity-100 lg:group-focus-within:visible lg:group-focus-within:opacity-100">
+                            <a class="block rounded-lg px-3 py-2 text-sm hover:bg-slate-700" href="crypto.html">Crypto</a>
+                            <a class="block rounded-lg px-3 py-2 text-sm hover:bg-slate-700" href="FCMB.html">FCMB</a>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </li>
-    </ul>
-    </header>
-    <img src="background.jpg" alt="logo" class="hero-img">
-    
-    <form>
-        <fieldset>
-            <legend><h1>Add Educational Details</h1></legend>
-            <label for="Exact Title in Original Language">*Exact Title in Original Language:</label> &nbsp;&nbsp;&nbsp;
-            <input type="text" id="Exact Title in Original Language" required> <br> <br>
-            <label for="Title of the degree diploma in English or French language eg Bachelor in law">*Title of the degree diploma in English or French language eg Bachelor in law:</label>&nbsp;&nbsp;&nbsp;
-            <input type="text" id="Title of the degree diploma in English or French language eg Bachelor in law"><br> <br>
-            <label for="Degree/Diploma obtained">*Degree/Diploma obtained:</label>&nbsp;&nbsp;
-            <input type="radio" name="Degree/Diploma obtained" id="Yes" value="Yes">
-            <label for="Yes">Yes</label>
-            <input type="radio" name="Degree/Diploma obtained" id="No" value="No">
-            <label for="No">No</label><br> <br>
-            <label for="Attended">*Attended:</label> &nbsp;&nbsp;
-            <label for="From">From</label>
-            <input type="date" name="Attended" id="From:" value="From">&nbsp;
-            <label for="To">To</label>
-            <input type="date" name="Attended" id="To" value="To"> <br> <br>
-            <label for="Type of Institution">*Type of Institution:</label>&nbsp;&nbsp;
-            <select name="Type of Institution" id="Type of Institution">
-                <option value="">Your Institution</option>
-                <option value="UI">University of Ibadan</option>
-                <option value="OXFORD">University of Oxford</option>
-                <option value="HAVARD">Harvard University</option>
-            </select><br> <br>
-            <label for="Country">*Country:</label>&nbsp;&nbsp;
-            <select name="Country" id="Country">
-                <option value="">Your Country</option>
-                <option value="NIG">Nigeria</option>
-                <option value="UK">Uniited Kingdom</option>
-                <option value="USA">Uniited States of America</option>
-            </select><br> <br>
-            <label for="City Where attended">*City Where attended:</label>&nbsp;&nbsp;
-            <input type="text" id="City Where attended"><br> <br>
-            <label for="Please enter name of Institution">*Please enter name of Institution:</label>&nbsp;&nbsp;
-            <input type="text" id="Please enter name of Institution"><br> <br>
-            <label for="Institution Web Site">Institution Web Site:</label>&nbsp;&nbsp;
-            <input type="text" id="Institution Web Site"><br> <br>
-            <label for="Main Course of Study">*Main Course of Study:</label>&nbsp;&nbsp;
-            <select name="Main Course of Study" id="Main Course of Study">
-                <option value="">Your Course</option>
-                <option value="CSC">Computer Science</option>
-                <option value="PSY">Psychology</option>
-                <option value="MAT">Mathematics</option>
-            </select><br> <br>
-            <label for="Field of Study">*Field of Study:</label>&nbsp;&nbsp;
-            <select name="Field of Study" id="Field of Study">
-                <option value="">Your field</option>
-                <option value="">Computing</option>
-                <option value="">Social Science</option>
-                <option value="">Education</option>
-            </select><br> <br>
-            <label for="Specialization">Specialization:</label>&nbsp;&nbsp;
-            <input type="text" id="Specialization"><br> <br>
-            <label for="Enrollment Status">*Enrollment Status:</label>&nbsp;&nbsp;
-            <input type="radio" name="Enrollment Status" id="Full_Time" value="Full_Time" >
-            <label for="Full_Time">Full_Time</label>
-            <input type="radio" name="Enrollment Status" id="Part_Time" value="Part_Time">
-            <label for="Part_Time">Part_Time</label><br> <br>
-            <Label for="Teaching Method">*Teaching Method:</Label>&nbsp;&nbsp;
-            <select name="Teaching Method" id="Teaching Method">
-                <option value="">Choose Teaching Method</option>
-                <option value="">Physical</option>
-                <option value="">Online</option>
-            </select> <br> <br>
-            <label for="Additional Comments">Additional Comments:<label>&nbsp;&nbsp;
-            <input type="text" id="Additional Comments"><br> <br>
-            <p>if your exact choice is not listed in the drop-down menus, please select the closest relevant option and explain in the "Additional Comments".</p>
-            
-        </fieldset>
-    </form>
+        </nav>
+
+        <img src="background.jpg" alt="hero background" class="mt-4 h-56 w-full rounded-3xl object-cover shadow-lg sm:mt-6 sm:h-72 md:h-80 lg:h-96 hero-img">
+
+        <main class="mt-6 sm:mt-8">
+            <section class="grid gap-4 sm:gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+                <section class="rounded-3xl bg-white p-4 shadow-lg sm:p-6 md:p-8">
+                    <form class="grid gap-4">
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label class="mb-2 block text-sm font-semibold text-slate-700">Full name</label>
+                                <input class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-cyan-500 focus:outline-none sm:text-base" type="text" placeholder="Your name" required>
+                            </div>
+                            <div>
+                                <label class="mb-2 block text-sm font-semibold text-slate-700">Email address</label>
+                                <input class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-cyan-500 focus:outline-none sm:text-base" type="email" placeholder="you@gmail.com" required>
+                            </div>
+                        </div>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label class="mb-2 block text-sm font-semibold text-slate-700">Phone</label>
+                                <input class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-cyan-500 focus:outline-none sm:text-base" type="tel" placeholder="09138044124">
+                            </div>
+                            <div>
+                                <label class="mb-2 block text-sm font-semibold text-slate-700">Service</label>
+                                <select class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-cyan-500 focus:outline-none sm:text-base">
+                                    <option>Website design</option>
+                                    <option>Support</option>
+                                    <option>Consultation</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-slate-700">Message</label>
+                            <textarea class="min-h-32 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-cyan-500 focus:outline-none sm:text-base" placeholder="Tell us more..."></textarea>
+                        </div>
+                        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <p class="text-sm text-slate-500">We’ll reply within 1 business day.</p>
+                            <button class="w-full rounded-full bg-cyan-500 px-5 py-2.5 font-semibold text-slate-900 transition hover:bg-cyan-400 sm:w-auto" type="submit">Send message</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="rounded-3xl bg-slate-900 p-4 text-white shadow-xl sm:p-6 md:p-8">
+                    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Contact us</p>
+                    <h1 class="mt-3 text-2xl font-bold sm:text-3xl md:text-4xl">Let’s build something useful together.</h1>
+                    <p class="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+                        Reach out for projects, support, or collaboration. The form below is optimized for smaller screens and desktop layouts.
+                    </p>
+                    <div class="mt-6 space-y-3 text-sm text-slate-300 sm:text-base">
+                        <p><span class="font-semibold text-white">Email:</span> support@philotech.com</p>
+                        <p><span class="font-semibold text-white">Phone:</span> +234 913 804 4124</p>
+                        <p><span class="font-semibold text-white">Location:</span> Lagos, Nigeria</p>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+<script>
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+
+    if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+            const isOpen = !menu.classList.contains('hidden');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+    }
+</script>
 </body>
 </html>

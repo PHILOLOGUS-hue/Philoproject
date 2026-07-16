@@ -1,0 +1,49 @@
+/* Shared responsive helpers for all pages */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+img,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+.hero-img {
+  width: 100%;
+  object-fit: cover;
+}
+.responsive-table {
+  width: 100%;
+  min-width: 100%;
+}
+@media (max-width: 1024px) {
+  .responsive-table {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 768px) {
+  .hero-img {
+    max-height: none;
+  }
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-menu-open {
+    display: block !important;
+  }
+}
